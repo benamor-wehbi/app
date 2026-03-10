@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-slate-100 font-sans text-slate-900;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 shadow-sm;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-blue-600 to-blue-700 text-white hover:from-blue-700 hover:to-blue-800 hover:shadow-blue-500/30 hover:shadow-lg focus:ring-blue-500 border border-transparent;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:text-slate-900 hover:border-slate-300 focus:ring-slate-500 hover:shadow-md;
+  }
+
+  .btn-danger {
+    @apply bg-gradient-to-r from-red-600 to-red-700 text-white hover:from-red-700 hover:to-red-800 hover:shadow-red-500/30 hover:shadow-lg focus:ring-red-500 border border-transparent;
+  }
+
+  .btn-success {
+    @apply bg-gradient-to-r from-emerald-600 to-emerald-700 text-white hover:from-emerald-700 hover:to-emerald-800 hover:shadow-emerald-500/30 hover:shadow-lg focus:ring-emerald-500 border border-transparent;
+  }
+  
+  .btn-warning {
+    @apply bg-gradient-to-r from-amber-500 to-amber-600 text-white hover:from-amber-600 hover:to-amber-700 hover:shadow-amber-500/30 hover:shadow-lg focus:ring-amber-500 border border-transparent;
+  }
+
+  .btn-ghost {
+    @apply text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:ring-slate-500;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+}
+
+/* Custom Scrollbar for Windows 11 feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Custom Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInFromTop {
+  from { transform: translateY(-10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.slide-in-from-top-4 {
+  animation: slideInFromTop 0.4s ease-out forwards;
+}
+
+/* ========== Print Preview Mode (screen) ========== */
+body.preview-mode {
+  background-color: white !important;
+}
+body.preview-mode .no-print {
+  display: none !important;
+}
+body.preview-mode .print-only {
+  display: block !important;
+}
+body.preview-mode aside {
+  display: none !important;
+}
+body.preview-mode main {
+  margin: 0 !important;
+  padding: 5rem 1.5rem 2rem !important;
+  width: 100% !important;
+  max-width: none !important;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+body.preview-mode .print-area,
+body.preview-mode .print-area-stats {
+  box-shadow: none !important;
+  margin: 0 auto !important;
+  background: white !important;
+  border: none !important;
+}
+body.preview-mode .print-area-stats {
+  width: 21cm;
+  min-height: 29.7cm;
+}
+
+/* ========== Print Styles (output matches UI) ========== */
+@media print {
+  .no-print,
+  .preview-toolbar { display: none !important; }
+  .print-only { display: block !important; }
+
+  /* Force no shadow anywhere on the printed document */
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body, #root, #root > div {
+    background: white !important;
+    background-color: white !important;
+    font-size: 11pt;
+    font-family: 'Tajawal', system-ui, sans-serif;
+    color: #0f172a !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 1.2cm;
+  }
+
+  aside { display: none !important; }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    background: white !important;
+  }
+
+  /* Print area: plain A4, no frame, no shadow, no box */
+  .print-area,
+  .print-area-stats {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: auto !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+
+  /* Report header: clear structure with border */
+  .print-report-header {
+    border-bottom: 2px solid #0f172a !important;
+    padding-bottom: 1rem !important;
+    margin-bottom: 1rem !important;
+  }
+  .print-report-header p {
+    margin: 0.15em 0;
+    font-weight: 600;
+    color: #0f172a !important;
+  }
+  .print-report-header .print-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: underline;
+    margin-top: 0.5rem;
+  }
+
+  /* Table headers: visible background + strong border (works with/without background graphics) */
+  .print-area thead th,
+  .print-area-stats thead th,
+  .print-area thead tr,
+  .print-area-stats thead tr {
+    background: #e2e8f0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    border: 1px solid #334155 !important;
+    font-weight: 700;
+    color: #0f172a !important;
+  }
+
+  /* Tables */
+  .print-area table,
+  .print-area-stats table {
+    width: 100% !important;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+  }
+  .print-area th,
+  .print-area td,
+  .print-area-stats th,
+  .print-area-stats td {
+    border: 1px solid #334155 !important;
+    padding: 8px 10px !important;
+    font-size: 10pt;
+  }
+  .print-area thead,
+  .print-area-stats thead { display: table-header-group; }
+  .print-area tfoot,
+  .print-area-stats tfoot { display: table-footer-group; }
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .no-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Summary boxes (e.g. sanctions, sick leave) */
+  .print-area .border.border-black,
+  .print-area-stats .border.border-black {
+    border: 1px solid #334155 !important;
+  }
+  .print-area .bg-slate-50,
+  .print-area-stats .bg-slate-50 {
+    background: #f8fafc !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Section titles */
+  .print-area h3,
+  .print-area-stats h3 {
+    background: #e2e8f0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    border: 1px solid #334155 !important;
+    padding: 6px 12px !important;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Charts */
+  .recharts-wrapper { width: 100% !important; height: auto !important; }
+  .recharts-surface { width: 100% !important; height: auto !important; }
+
+  .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl {
+    box-shadow: none !important;
+  }
+
+  /* Text colors */
+  .text-slate-500, .text-slate-400 { color: #475569 !important; }
+  .text-slate-800, .text-slate-900 { color: #0f172a !important; }
+  .text-red-600, .text-red-700 { color: #b91c1c !important; }
+  .text-green-600 { color: #047857 !important; }
+  .text-orange-600 { color: #c2410c !important; }
+  .text-yellow-700 { color: #a16207 !important; }
+  .bg-slate-100, .bg-slate-50 { background: #f1f5f9 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .bg-slate-200 { background: #e2e8f0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .bg-red-50 { background: #fef2f2 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+  /* Signature block */
+  .print-area .no-break p,
+  .print-area-stats .no-break p {
+    font-weight: 700;
+    color: #0f172a !important;
+  }
+}
